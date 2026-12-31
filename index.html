@@ -104,6 +104,13 @@
 
     /* Lists */
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .gallery figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+    .gallery img { width: 100%; height: auto; display: block; }
+    .gallery figcaption { padding: 14px 18px 16px; }
+    .gallery figcaption h3 { margin: 0 0 6px; font-size: 1rem; }
+    .gallery figcaption p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .gallery .gallery-meta { margin-top: 8px; font-size: .82rem; }
     .awards { list-style: none; margin: 0; padding: 0; }
     .awards li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
     .awards li:last-child { border-bottom: 0; }
@@ -144,7 +151,7 @@
     <div class="wrap">
       <a class="brand" href="#top">Blessing Ngozi Uzor</a>
       <nav class="nav" aria-label="Sections">
-        <a href="#news">News</a><a href="#publications">Publications</a><a href="#awards">Awards</a><a href="#community">Community</a>
+        <a href="#news">News</a><a href="#publications">Publications</a><a href="#awards">Awards</a><a href="#community">Community</a><a href="#gallery">Gallery</a>
       </nav>
       <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch colour theme">Dark</button>
     </div>
@@ -322,6 +329,21 @@
           <h3>AI community</h3>
           <p>Organising committee, IndabaX Nigeria 2026<br>Poster judge, Deep Learning Indaba 2026<br>Member of Masakhane<br>Elected president of the AIMS Cameroon Sports Club</p>
         </article>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2>Gallery</h2>
+      <p>Moments from conferences, events and academic life.</p>
+      <div class="gallery">
+        <figure>
+          <img src="gallery/indaba-2026-lagos.jpg" alt="Blessing Ngozi Uzor with Dr Shamsuddeen Hassan Muhammad, Mercy Muchai, Felermino Ali and friends at the Deep Learning Indaba 2026" loading="lazy">
+          <figcaption>
+            <h3>Deep Learning Indaba 2026</h3>
+            <p>With Dr Shamsuddeen Hassan Muhammad, Mercy Muchai, Felermino Ali and friends at the Deep Learning Indaba.</p>
+            <p class="gallery-meta">Pan-Atlantic University, Lagos, Nigeria · Aug 2026</p>
+          </figcaption>
+        </figure>
       </div>
     </section>
 

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News · Blessing Ngozi Uzor</title>
+  <meta name="description" content="Blessing Ngozi Uzor, researcher in language model evaluation at the African Institute for Mathematical Sciences, Cameroon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Blessing Ngozi Uzor</a>
+      <nav class="nav" aria-label="Pages">
+        <a href="index.html">Home</a><a href="news.html" class="active" aria-current="page">News</a><a href="publications.html">Publications</a><a href="awards.html">Awards</a><a href="community.html">Community</a><a href="gallery.html">Gallery</a>
+      </nav>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch colour theme">Dark</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <section id="news">
+      <h2>News</h2>
+      <ul class="news">
+        <li class="news-item"><span class="news-date">December 2026</span><p>Contributed to the <strong>State of Multilinguality in AI Report 2027</strong> by <a href="https://languagemosaic.org" target="_blank" rel="noopener">The Language Mosaic Foundation</a>. <a href="https://firebasestorage.googleapis.com/v0/b/multilingual-llm-leaderboard.firebasestorage.app/o/reports%2Fmosaic-state-of-multilinguality-report.pdf?alt=media&amp;token=5148437a-8f92-4974-9ccb-4072c888c679" target="_blank" rel="noopener">Read the report</a>.</p></li>
+        <li class="news-item"><span class="news-date">July – September 2026</span><p>Completed <strong>MIORPA 2026</strong>, the Mathematical Institute Online Research Projects with Africa at the <a href="https://www.maths.ox.ac.uk/outreach/miorpa" target="_blank" rel="noopener">University of Oxford</a>. I led the project <em>Towards new models aware of diverse cultures, values and beliefs in NLP</em>, advised by <a href="https://researchportal.hw.ac.uk/en/persons/simona-frenda/" target="_blank" rel="noopener">Dr. Simona Frenda</a>.</p></li>
+        <li class="news-item"><span class="news-date">August 2026</span><p>Our paper <strong>LLM Safety Alignment in Low-Resource Languages: A Systematic Literature Review</strong> was accepted at the IJCAI 2026 Workshop on Language Models for Underserved Communities (LM4UC), Bremen, Germany.</p></li>
+        <li class="news-item"><span class="news-date">August 2026</span><p>Started my internship at the <strong>African Languages Lab</strong> as an AI Engineer.</p></li>
+        <li class="news-item"><span class="news-date">2 – 7 August 2026</span><p>Attended <strong>Deep Learning Indaba 2026</strong> in Lagos, Nigeria, with an Indaba travel grant, and served as a poster judge.</p></li>
+        <li class="news-item"><span class="news-date">11 June 2026</span><p>Defended my master's thesis at AIMS Cameroon, graded <strong>Distinction (A+)</strong>.</p></li>
+        <li class="news-item"><span class="news-date">May 2026</span><p>Helped organise <strong>IndabaX Nigeria</strong> as a member of the organising committee.</p></li>
+        <li class="news-item"><span class="news-date">May 2026</span><p>Started a remote collaboration on AI safety with <a href="https://insait.ai/dr-yuxia-wang/" target="_blank" rel="noopener">Dr. Yuxia Wang</a> at <strong>INSAIT</strong>.</p></li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>© 2026 Blessing Ngozi Uzor</span>
+      <span class="links"><a href="https://drive.google.com/file/d/1XuDEI0d8SFiOFwXBY3Zuzy-UltXHeuca/view?usp=drivesdk" target="_blank" rel="noopener">CV</a><a href="mailto:blessing.uzor@aims-cameroon.org">Email</a><a href="https://github.com/Ngozi-uzor" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/blessing-ngozi-uzor-2a97b01a7/" target="_blank" rel="noopener">LinkedIn</a><a href="https://ngozi-uzor.github.io/perspectives/index.html" target="_blank" rel="noopener">Blog</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement, btn = document.getElementById('theme-btn');
+      function label() { btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark'; }
+      label();
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        label();
+      });
+      var modal = document.getElementById('why-modal');
+      if (!modal) return;
+      function openWhy() { modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
+      function closeWhy() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+      ['why-open', 'why-open-2'].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener('click', openWhy); });
+      document.getElementById('why-close').addEventListener('click', closeWhy);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeWhy(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeWhy(); });
+    })();
+  </script>
+</body>
+</html>

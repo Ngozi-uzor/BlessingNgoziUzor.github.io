@@ -16,148 +16,21 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <style>
-    :root {
-      --bg: #f7f6f2; --surface: #ffffff; --text: #1d2129; --muted: #5d6573; --line: #e6e3dc;
-      --accent: #2952cc; --accent-soft: #e8eefc; --shadow: 0 1px 2px rgba(20,24,33,.05), 0 6px 20px rgba(20,24,33,.05);
-      --ok: #1f7a4d; --ok-bg: #e3f4ea; --warn: #9a5b00; --warn-bg: #fdf0d9; --info: #2952cc; --info-bg: #e8eefc; --grey: #5d6573; --grey-bg: #eceae4;
-    }
-    [data-theme="dark"] {
-      --bg: #0f1218; --surface: #171b24; --text: #e8eaf0; --muted: #9aa3b4; --line: #262c38;
-      --accent: #8aa8ff; --accent-soft: #1d2640; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
-      --ok: #6fd3a0; --ok-bg: #143224; --warn: #f2c06b; --warn-bg: #3a2a10; --info: #8aa8ff; --info-bg: #1d2640; --grey: #aab2c0; --grey-bg: #242a35;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Outfit', system-ui, sans-serif;
-           font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; transition: background .25s, color .25s; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
-
-    /* Top bar */
-    .topbar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent);
-              backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
-    .brand { font-weight: 600; color: var(--text); white-space: nowrap; }
-    .nav { display: flex; gap: 22px; font-size: 15px; }
-    .nav a { color: var(--muted); }
-    .nav a:hover { color: var(--text); text-decoration: none; }
-    .theme-btn { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px;
-                 padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer; }
-    .theme-btn:hover { border-color: var(--accent); }
-
-    /* Hero */
-    .hero { display: grid; grid-template-columns: 230px 1fr; gap: 40px; align-items: center; padding: 64px 0 48px; }
-    .hero img { width: 230px; height: 230px; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow);
-                border: 4px solid var(--surface); }
-    .hero h1 { font-size: 44px; line-height: 1.1; margin: 0 0 8px; font-weight: 700; letter-spacing: -.5px; }
-    .role { color: var(--muted); margin: 0 0 18px; font-size: 18px; }
-    .intro { margin: 0 0 22px; }
-    .status { display: inline-flex; align-items: center; gap: 8px; background: var(--ok-bg); color: var(--ok);
-              border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 500; margin-bottom: 20px; }
-    .status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn { display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 10px; font-size: 15px; font-weight: 500;
-           border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; font-family: inherit; }
-    .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    [data-theme="dark"] .btn.primary { color: #0f1218; }
-    .btn.primary:hover { filter: brightness(1.08); color: #fff; }
-    [data-theme="dark"] .btn.primary:hover { color: #0f1218; }
-
-    /* Sections */
-    section { padding: 36px 0; border-top: 1px solid var(--line); }
-    h2 { font-size: 26px; margin: 0 0 22px; font-weight: 600; letter-spacing: -.2px; }
-    h3 { font-size: 19px; margin: 10px 0 6px; font-weight: 600; line-height: 1.35; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 6px 14px; font-size: 15px; }
-
-    .why-teaser { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent);
-                  border-radius: 0 14px 14px 0; padding: 24px 26px; box-shadow: var(--shadow); }
-    .why-teaser .lead { font-size: 21px; font-weight: 600; margin: 0 0 10px; }
-    .why-teaser p { margin: 0 0 16px; }
-    /* News */
-    .news { list-style: none; margin: 0; padding: 0; }
-    .news-item { display: grid; grid-template-columns: 170px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px dashed var(--line); }
-    .news-item:last-child { border-bottom: 0; }
-    .news-item p { margin: 0; }
-    .news-date { color: var(--muted); font-size: 15px; padding-top: 1px; }
-    .news .is-extra { display: none; }
-    .news.show-all .is-extra { display: grid; }
-    .more { margin-top: 14px; }
-
-    /* Cards */
-    .cards { display: grid; gap: 16px; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow); }
-    .card p { margin: 6px 0 0; }
-    .authors { color: var(--muted); font-size: 15px; }
-    .venue { color: var(--muted); font-size: 15px; font-style: italic; }
-    .badge { display: inline-block; font-size: 13px; font-weight: 600; border-radius: 6px; padding: 3px 10px; letter-spacing: .2px; }
-    .badge-accepted { color: var(--ok); background: var(--ok-bg); }
-    .badge-submission { color: var(--warn); background: var(--warn-bg); }
-    .badge-review { color: var(--info); background: var(--info-bg); }
-    .badge-prep { color: var(--grey); background: var(--grey-bg); }
-    .chips { display: flex; gap: 8px; margin-top: 14px; }
-    .chip-link { font-size: 14px; font-weight: 500; border: 1px solid var(--line); border-radius: 8px; padding: 4px 12px; color: var(--text); }
-    .chip-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-
-    /* Lists */
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-    .gallery figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
-    .gallery img { width: 100%; height: auto; display: block; }
-    .gallery figcaption { padding: 14px 18px 16px; }
-    .gallery figcaption h3 { margin: 0 0 6px; font-size: 1rem; }
-    .gallery figcaption p { margin: 0; color: var(--muted); font-size: .92rem; }
-    .gallery .gallery-meta { margin-top: 8px; font-size: .82rem; }
-    .awards { list-style: none; margin: 0; padding: 0; }
-    .awards li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
-    .awards li:last-child { border-bottom: 0; }
-    .year { color: var(--muted); white-space: nowrap; font-size: 15px; }
-    .muted { color: var(--muted); }
-
-    footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 15px;
-             display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    footer .links { display: flex; gap: 18px; }
-
-    /* Why modal */
-    .modal { display: none; position: fixed; inset: 0; background: rgba(10,12,18,.6); z-index: 50; padding: 40px 20px; overflow-y: auto; }
-    .modal.open { display: block; }
-    .modal-box { max-width: 720px; margin: 0 auto; background: var(--surface); border-radius: 16px; padding: 36px 40px; box-shadow: var(--shadow); }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .modal-head h2 { margin: 0; }
-    .quote-box { border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 12px 12px 0; padding: 18px 22px; margin-top: 28px; }
-    .quote-box p { margin: 0; font-style: italic; }
-    .quote-box .quote-attribution { margin-top: 10px; font-style: normal; font-weight: 600; }
-
-    @media (max-width: 760px) {
-      .nav { display: none; }
-      .hero { grid-template-columns: 1fr; text-align: left; padding-top: 40px; gap: 24px; }
-      .hero img { width: 160px; height: 160px; }
-      .hero h1 { font-size: 34px; }
-      .news-item { grid-template-columns: 1fr; gap: 2px; }
-      .two-col { grid-template-columns: 1fr; }
-      .modal-box { padding: 26px 22px; }
-    }
-    @media print {
-      .topbar, .theme-btn, .more { display: none; }
-      .news .is-extra { display: grid; }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
     <div class="wrap">
-      <a class="brand" href="#top">Blessing Ngozi Uzor</a>
-      <nav class="nav" aria-label="Sections">
-        <a href="#news">News</a><a href="#publications">Publications</a><a href="#awards">Awards</a><a href="#community">Community</a><a href="#gallery">Gallery</a>
+      <a class="brand" href="index.html">Blessing Ngozi Uzor</a>
+      <nav class="nav" aria-label="Pages">
+        <a href="index.html" class="active" aria-current="page">Home</a><a href="news.html">News</a><a href="publications.html">Publications</a><a href="awards.html">Awards</a><a href="community.html">Community</a><a href="gallery.html">Gallery</a>
       </nav>
       <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch colour theme">Dark</button>
     </div>
   </header>
 
   <main class="wrap" id="top">
+
     <div class="hero">
       <img src="Blessing Ngozi (3).JPG" alt="Portrait of Blessing Ngozi Uzor">
       <div>
@@ -191,98 +64,13 @@
     </section>
 
     <section id="news">
-      <h2>News</h2>
-      <ul class="news" id="news-list">
+      <h2>Latest news</h2>
+      <ul class="news">
         <li class="news-item"><span class="news-date">December 2026</span><p>Contributed to the <strong>State of Multilinguality in AI Report 2027</strong> by <a href="https://languagemosaic.org" target="_blank" rel="noopener">The Language Mosaic Foundation</a>. <a href="https://firebasestorage.googleapis.com/v0/b/multilingual-llm-leaderboard.firebasestorage.app/o/reports%2Fmosaic-state-of-multilinguality-report.pdf?alt=media&amp;token=5148437a-8f92-4974-9ccb-4072c888c679" target="_blank" rel="noopener">Read the report</a>.</p></li>
         <li class="news-item"><span class="news-date">July – September 2026</span><p>Completed <strong>MIORPA 2026</strong>, the Mathematical Institute Online Research Projects with Africa at the <a href="https://www.maths.ox.ac.uk/outreach/miorpa" target="_blank" rel="noopener">University of Oxford</a>. I led the project <em>Towards new models aware of diverse cultures, values and beliefs in NLP</em>, advised by <a href="https://researchportal.hw.ac.uk/en/persons/simona-frenda/" target="_blank" rel="noopener">Dr. Simona Frenda</a>.</p></li>
         <li class="news-item"><span class="news-date">August 2026</span><p>Our paper <strong>LLM Safety Alignment in Low-Resource Languages: A Systematic Literature Review</strong> was accepted at the IJCAI 2026 Workshop on Language Models for Underserved Communities (LM4UC), Bremen, Germany.</p></li>
-        <li class="news-item is-extra"><span class="news-date">August 2026</span><p>Started my internship at the <strong>African Languages Lab</strong> as an AI Engineer.</p></li>
-        <li class="news-item is-extra"><span class="news-date">2 – 7 August 2026</span><p>Attended <strong>Deep Learning Indaba 2026</strong> in Lagos, Nigeria, with an Indaba travel grant, and served as a poster judge.</p></li>
-        <li class="news-item is-extra"><span class="news-date">11 June 2026</span><p>Defended my master's thesis at AIMS Cameroon, graded <strong>Distinction (A+)</strong>.</p></li>
-        <li class="news-item is-extra"><span class="news-date">May 2026</span><p>Helped organise <strong>IndabaX Nigeria</strong> as a member of the organising committee.</p></li>
-        <li class="news-item is-extra"><span class="news-date">May 2026</span><p>Started a remote collaboration on AI safety with <a href="https://insait.ai/dr-yuxia-wang/" target="_blank" rel="noopener">Dr. Yuxia Wang</a> at <strong>INSAIT</strong>.</p></li>
       </ul>
-      <button class="btn more" type="button" id="news-more" aria-expanded="false">Show all 8 updates</button>
-    </section>
-
-    <section id="publications">
-      <h2>Publications</h2>
-      <div class="cards">
-      <article class="card">
-        <span class="badge badge-accepted">Accepted</span>
-        <h3>LLM Safety Alignment in Low-Resource Languages: A Systematic Literature Review</h3>
-        <p class="authors">Valdini D. Lemofouet, <strong>Blessing Ngozi Uzor</strong>, Paula C. Anyanwu, Danielle B. Kapsa, Sukairaj H. Imam, P Sam Sahil, Abigail Oppong, Tassallah Abdullahi, Clemencia Siro, Idris Abdulmumin, Seid M. Yimam, Shamsuddeen H. Muhammad</p>
-        <p class="venue">IJCAI 2026 Workshop on Language Models for Underserved Communities (LM4UC), Bremen, Germany</p>
-        <div class="chips"><a href="https://arxiv.org/abs/2608.14626" target="_blank" rel="noopener" class="chip-link">arXiv</a></div>
-      </article>
-      <article class="card">
-        <span class="badge badge-accepted">Published</span>
-        <h3>State of Multilinguality in AI Report 2027</h3>
-        <p class="authors">The Language Mosaic Foundation. Contributors, in alphabetical order: Ahmed Abdelali, Philip Afriyie, Asante Daniel Agyei, Evans Kofi Agyei, Ruth-Ann Armstrong, Niyati Bafna, Lucas Bandarkar, Agustín Da Fieno Delucchi, Abteen Ebrahimi, Chris Emezue, John Eze, Tiffany Flores, Saadia Gabriel, Francisco Guzmán, Adam Hiatt, Sheriff Issaka, Anjali Kantharuban, Genglin Liu, Jason Lucas, Sarah Luger, Mbali Ndandani, Marina Pantcheva, Noah Perry, Erick Rosas Gonzalez, Dan Sachs, <strong>Blessing Ngozi Uzor</strong>, Skyler Wang, Téa Wright, Adam Youngfield, Sam Zegas, Vilém Zouhar</p>
-        <p class="venue">The Language Mosaic Foundation, 2027</p>
-        <p>Acknowledgements: the report also thanks Alejandro Ahedo, Konstantin Dranch, Sandra Cervantes, Graham Neubig, Juan Arturo Nolazco and Andres Osuna for their help in pushing forward the work of The Language Mosaic Foundation.</p>
-        <div class="chips"><a href="https://firebasestorage.googleapis.com/v0/b/multilingual-llm-leaderboard.firebasestorage.app/o/reports%2Fmosaic-state-of-multilinguality-report.pdf?alt=media&amp;token=5148437a-8f92-4974-9ccb-4072c888c679" target="_blank" rel="noopener" class="chip-link">Report</a><a href="https://languagemosaic.org" target="_blank" rel="noopener" class="chip-link">Language Mosaic</a></div>
-      </article>
-      <article class="card">
-        <span class="badge badge-review">Under review</span>
-        <h3>Do Language Models Understand Igbo Culture? Beyond Multiple Choice</h3>
-        <p class="authors"><strong>Blessing Ngozi Uzor</strong>, Valdini Douglace Lemofouet, Paula Chikaodinaka Anyanwu, Mmesoma Peace Orji, Danielle Blanche Kapsa, Tassallah Abdullahi, Clemencia Siro, Idris Abdulmumin, Seid Muhie Yimam, Shamsuddeen Hassan Muhammad</p>
-        <p class="venue">First author · Under review, LoResLM 2027</p>
-        <div class="chips"><a href="https://arxiv.org/abs/2610.35168" target="_blank" rel="noopener" class="chip-link">arXiv</a></div>
-      </article>
-      <article class="card">
-        <span class="badge badge-review">Under review</span>
-        <h3>AfriNameBench: Evaluating Cultural Understanding and Fairness of Large Language Models on African Personal Names</h3>
-        <p class="authors"><strong>Blessing Ngozi Uzor</strong>, Umar Faruk Abdullahi, Abdulhamid Abubakar, Oyinkansola Onwuchekwa, Falalu Ibrahim Lawan, Nuhu Ibrahim, Amanuel Gizachew Abebe, Alfred Malengo Kondoro, Daud Abolade, Tadesse Destaw Belay, Sukairaj Hafiz Imam, Seid Muhie Yimam, Shamsuddeen Hassan Muhammad</p>
-        <p class="venue">First author · Under review, AfricaNLP 2027</p>
-        <div class="chips"><a href="https://arxiv.org/abs/2612.38467" target="_blank" rel="noopener" class="chip-link">arXiv</a></div>
-      </article>
-      <article class="card">
-        <span class="badge badge-review">Under review</span>
-        <h3>How Reliable Is LLM Evaluation for African Languages? A Systematic Review</h3>
-        <p class="authors"><strong>Blessing Ngozi Uzor</strong>, Valdini Douglace Lemofouet, Paula Chikaodinaka Anyanwu, Sukairaj Hafiz Imam, Tassallah Abdullahi, Clemencia Siro, Idris Abdulmumin, Seid Muhie Yimam, Shamsuddeen Hassan Muhammad</p>
-        <p class="venue">First author · Under review, AfricaNLP 2027</p>
-      </article>
-      <article class="card">
-        <span class="badge badge-review">Under review</span>
-        <h3>SemeBench: Evaluating Small Language Models on Translating Everyday Border Talk between Benin Republic and Nigeria</h3>
-        <p class="authors"><strong>Blessing Ngozi Uzor</strong>, Michelle Femi-Adebanjo, Abia Eunice Ipoikung, Ngongbi Laison Chiabi, David Attah, Shamsuddeen Hassan Muhammad</p>
-        <p class="venue">First author · Under review, Deep Learning Indaba 2027</p>
-      </article>
-      <article class="card">
-        <span class="badge badge-prep">In preparation</span>
-        <h3>When Does Pluralistic Steering Work in Small Language Models?</h3>
-        <p class="authors"><strong>Blessing Ngozi Uzor</strong>, Simona Frenda</p>
-        <p class="venue">First author · In preparation, NAACL 2027 Student Research Workshop</p>
-        <div class="chips"><a href="https://github.com/Ngozi-uzor/Activation-Steering-MIORPA-" target="_blank" rel="noopener" class="chip-link">Code</a></div>
-      </article>
-      <article class="card">
-        <span class="badge badge-review">Under review</span>
-        <h3>AfriNORM: Benchmarking Normative Reasoning and Cultural Biases in Large Language Models across Hausa, Yorùbá and Igbo Cultures</h3>
-        <p class="authors">Ahmad Samuel Gali, Abubakar Auwal Khalid, Tadesse Destaw Belay, Daud Abolade, <strong>Blessing Ngozi Uzor</strong>, Idris Abdulmumin, Seid Muhie Yimam, Shamsuddeen Hassan Muhammad</p>
-        <p class="venue">Co-author · Under review, AfricaNLP 2027</p>
-      </article>
-      <article class="card">
-        <span class="badge badge-review">Under review</span>
-        <h3>Red-Teaming Large Language Models in Low-Resource African Languages: A Case Study of Yoruba and Nigerian Pidgin</h3>
-        <p class="authors">Paula Chikaodinaka Anyanwu, Valdini Douglace Lemofouet, <strong>Blessing Ngozi Uzor</strong>, Ifeoluwa Dorcas Awotunde, Danielle Blanche Kapsa, Tassallah Abdullahi, Clemencia Siro, Idris Abdulmumin, Seid Muhie Yimam, Shamsuddeen Hassan Muhammad</p>
-        <p class="venue">Co-author · Under review, AfricaNLP 2027</p>
-        <div class="chips"><a href="https://arxiv.org/abs/2610.39590" target="_blank" rel="noopener" class="chip-link">arXiv</a></div>
-      </article>
-      <article class="card">
-        <span class="badge badge-review">Under review</span>
-        <h3>Aligning Large Language Models for Safety in African Languages: A Case Study of Hausa</h3>
-        <p class="authors">Valdini Douglace Lemofouet, <strong>Blessing Ngozi Uzor</strong>, Paula Chikaodinaka Anyanwu, Danielle Blanche Kapsa, Saminu Mohammad Aliyu, Seid Muhie Yimam, Shamsuddeen Hassan Muhammad</p>
-        <p class="venue">Co-author · Under review, AfricaNLP 2027</p>
-        <div class="chips"><a href="https://arxiv.org/abs/2610.37245" target="_blank" rel="noopener" class="chip-link">arXiv</a></div>
-      </article>
-      <article class="card">
-        <span class="badge badge-review">Under review</span>
-        <h3>Machine Translation for Lingala and Tigrinya</h3>
-        <p>Fine-tuned mBART-50 for Lingala–French and Tigrinya–English, setting the first baselines for both. Lingala–French reached BLEU 15.09, helped by transfer across Bantu languages. Tigrinya–English reached only BLEU 3.52, which I traced to differences in script and word structure.</p>
-        <div class="chips"><a href="https://drive.google.com/file/d/17w4GL1GSD81h8r1JgxLK7rQLDVDj17Lb/view?usp=sharing" target="_blank" rel="noopener" class="chip-link">Read</a></div>
-      </article>
-      </div>
+      <p><a href="news.html">See all news</a></p>
     </section>
 
     <section id="education">
@@ -301,52 +89,6 @@
       </div>
     </section>
 
-    <section id="awards">
-      <h2>Awards</h2>
-      <ul class="awards">
-        <li><span>Selected for the University of Oxford MIORPA pre-PhD research program, with research stipend</span><span class="year">2026</span></li>
-        <li><span>Deep Learning Indaba Grant, travel and accommodation</span><span class="year">2026</span></li>
-        <li><span>Mastercard Foundation Scholar, fully funded master’s scholarship</span><span class="year">2025</span></li>
-        <li><span>Federal Scholarship Board Award, Federal Government of Nigeria</span><span class="year">2024</span></li>
-        <li><span>Outstanding Student Award, National Association of Science Education Students</span><span class="year">2024</span></li>
-        <li><span>Departmental Excellence List, 4-time recipient for GPA above 4.0</span><span class="year"></span></li>
-        <li><span>Ndokwa Association in America Scholarship</span><span class="year">2023, 2024</span></li>
-        <li><span>Monday Onyeme Foundation Scholarship</span><span class="year">2023</span></li>
-        <li><span>DESOPADEC Bursary</span><span class="year">2021, 2022</span></li>
-        <li><span>Delta State Scholarship Board Award</span><span class="year">2021 – 2024</span></li>
-      </ul>
-    </section>
-
-    <section id="community">
-      <h2>Community and service</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>Educate Them All (ETA) Network</h3>
-          <p class="venue">Founder · 2023 – present</p>
-          <p>I founded ETA to keep children in school. Through the "Keep Them in School" campaign we promote education over child labour, and I mentor students from secondary school to university.</p>
-        </article>
-        <article class="card">
-          <h3>AI community</h3>
-          <p>Organising committee, IndabaX Nigeria 2026<br>Poster judge, Deep Learning Indaba 2026<br>Member of Masakhane<br>Elected president of the AIMS Cameroon Sports Club</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="gallery">
-      <h2>Gallery</h2>
-      <p>Moments from conferences, events and academic life.</p>
-      <div class="gallery">
-        <figure>
-          <img src="gallery/indaba-2026-lagos.jpg" alt="Blessing Ngozi Uzor with Dr Shamsuddeen Hassan Muhammad, Mercy Muchai, Felermino Ali and friends at the Deep Learning Indaba 2026" loading="lazy">
-          <figcaption>
-            <h3>Deep Learning Indaba 2026</h3>
-            <p>With Dr Shamsuddeen Hassan Muhammad, Mercy Muchai, Felermino Ali and friends at the Deep Learning Indaba.</p>
-            <p class="gallery-meta">Pan-Atlantic University, Lagos, Nigeria · Aug 2026</p>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
     <section>
       <h2>Skills</h2>
       <p class="muted" style="margin:0">Python, PyTorch, Hugging Face Transformers and Datasets, scikit-learn, Pandas, NumPy, Git, LaTeX</p>
@@ -359,42 +101,6 @@
     </footer>
   </main>
 
-  <div class="modal" id="why-modal" role="dialog" aria-modal="true" aria-labelledby="why-title">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h2 id="why-title">Why</h2>
-        <button class="btn" type="button" id="why-close">Close</button>
-      </div>
-      <p><strong>Language is culture. Language is memory. Language is home.</strong></p>
-
-            <p>I was born in Nigeria, where more than 500 languages coexist within a single nation. We do not just speak languages; we move between them, think through them, dream inside them. Igbo proverbs at breakfast make us hear directly from our forefathers, ancient wisdom. Nigerian Pidgin in the market turns strangers into instant understanding. English in school opens institutional doors. Hausa on the radio binds regions together across distance and difference.</p>
-
-            <p><strong>Code-switching is not confusion. It is fluency in being Nigerian.</strong></p>
-
-            <p>Multilingualism, multiculturalism, code-switching—these are not features of life here. They are life itself. They shape how we love, argue, trade, pray, joke, and mourn. They are not background context. They are the structure of everyday thought.</p>
-
-            <p>Yet much of the technology built for the world was not built with this reality in mind. Language models trained on English monolingualism encounter Nigerian multilingualism and fail to see us clearly. They stumble over our names. They flatten our idioms. They miss the cultural knowledge carried in how we speak. In their logic, linguistic richness becomes noise.</p>
-
-            <p><strong>That failure is not neutral. It is a form of erasure.</strong></p>
-
-            <p>This is not only a technical problem. It is a question of what language systems choose to see and what they erase.</p>
-
-            <p>This is the gap that drives my work. I cannot accept a future where African languages are treated as edge cases in systems meant to represent the world. I want to build language technologies that recognize people as they are, not as simplified versions shaped for convenience. Systems that understand African languages not as anomalies, but as knowledge. As structure. As intelligence.</p>
-
-            <p>Because diversity and inclusion are not abstract ideals. They are the difference between being seen and being erased.</p>
-
-            <p>They are the hundreds of languages that carry people's histories, identities, and ways of seeing the world.</p>
-
-            <p><strong>And they are us.</strong></p>
-      <div class="quote-box">
-        <p class="quote-source" style="font-style:normal;font-size:.85em;color:var(--muted);margin-bottom:8px;">A quote from my master's thesis, "Cultural Alignment Evaluation of Large Language Models: An Igbo Cultural Benchmark"</p>
-        <p>"Culture is not a dataset. It is a living inheritance, passed from voice to voice, and no model will ever be trained enough to replace what a people carry in their bones. The sacred culture of the Igbo people will endure in its full authenticity long after every model trained on its shadow has been forgotten. What a people know in their bones cannot be benchmarked. The attempt to measure that gap is where this work begins."</p>
-                <p class="quote-attribution">Blessing Ngozi Uzor</p>
-        <p class="quote-note" style="font-style:normal;font-size:.85em;color:var(--muted);margin-top:6px;">Though written about Igbo, I believe it holds for every language that lives outside the languages of former colonial powers.</p>
-      </div>
-    </div>
-  </div>
-
   <script>
     (function () {
       var root = document.documentElement, btn = document.getElementById('theme-btn');
@@ -406,19 +112,11 @@
         try { localStorage.setItem('theme', next); } catch (e) {}
         label();
       });
-
-      var list = document.getElementById('news-list'), more = document.getElementById('news-more');
-      more.addEventListener('click', function () {
-        var open = list.classList.toggle('show-all');
-        more.textContent = open ? 'Show fewer' : 'Show all 8 updates';
-        more.setAttribute('aria-expanded', String(open));
-      });
-
       var modal = document.getElementById('why-modal');
+      if (!modal) return;
       function openWhy() { modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
       function closeWhy() { modal.classList.remove('open'); document.body.style.overflow = ''; }
-      document.getElementById('why-open').addEventListener('click', openWhy);
-      document.getElementById('why-open-2').addEventListener('click', openWhy);
+      ['why-open', 'why-open-2'].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener('click', openWhy); });
       document.getElementById('why-close').addEventListener('click', closeWhy);
       modal.addEventListener('click', function (e) { if (e.target === modal) closeWhy(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeWhy(); });

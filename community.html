@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community · Blessing Ngozi Uzor</title>
+  <meta name="description" content="Blessing Ngozi Uzor, researcher in language model evaluation at the African Institute for Mathematical Sciences, Cameroon.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Blessing Ngozi Uzor</a>
+      <nav class="nav" aria-label="Pages">
+        <a href="index.html">Home</a><a href="news.html">News</a><a href="publications.html">Publications</a><a href="awards.html">Awards</a><a href="community.html" class="active" aria-current="page">Community</a><a href="gallery.html">Gallery</a>
+      </nav>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch colour theme">Dark</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <section id="community">
+      <h2>Community and service</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Educate Them All (ETA) Network</h3>
+          <p class="venue">Founder · 2023 – present</p>
+          <p>I founded ETA to keep children in school. Through the "Keep Them in School" campaign we promote education over child labour, and I mentor students from secondary school to university.</p>
+        </article>
+        <article class="card">
+          <h3>AI community</h3>
+          <p>Organising committee, IndabaX Nigeria 2026<br>Poster judge, Deep Learning Indaba 2026<br>Member of Masakhane<br>Elected president of the AIMS Cameroon Sports Club</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Blessing Ngozi Uzor</span>
+      <span class="links"><a href="https://drive.google.com/file/d/1XuDEI0d8SFiOFwXBY3Zuzy-UltXHeuca/view?usp=drivesdk" target="_blank" rel="noopener">CV</a><a href="mailto:blessing.uzor@aims-cameroon.org">Email</a><a href="https://github.com/Ngozi-uzor" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/blessing-ngozi-uzor-2a97b01a7/" target="_blank" rel="noopener">LinkedIn</a><a href="https://ngozi-uzor.github.io/perspectives/index.html" target="_blank" rel="noopener">Blog</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement, btn = document.getElementById('theme-btn');
+      function label() { btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark'; }
+      label();
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        label();
+      });
+      var modal = document.getElementById('why-modal');
+      if (!modal) return;
+      function openWhy() { modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
+      function closeWhy() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+      ['why-open', 'why-open-2'].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener('click', openWhy); });
+      document.getElementById('why-close').addEventListener('click', closeWhy);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeWhy(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeWhy(); });
+    })();
+  </script>
+</body>
+</html>

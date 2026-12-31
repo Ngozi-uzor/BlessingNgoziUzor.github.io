@@ -85,9 +85,12 @@
 
     /* Lists */
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .gallery figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
-    .gallery img { width: 100%; height: auto; display: block; }
+    .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 25%; display: block; background: var(--grey-bg); }
+    .gallery img.fit { object-fit: contain; }
+    @media (max-width: 900px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } }
     .gallery figcaption { padding: 14px 18px 16px; }
     .gallery figcaption h3 { margin: 0 0 6px; font-size: 1rem; }
     .gallery figcaption p { margin: 0; color: var(--muted); font-size: .92rem; }

@@ -130,3 +130,8 @@
     }
     .nav a.active { color: var(--text); font-weight: 600; }
     .page-title { margin-top: 8px; }
+    .slides-track { position: relative; }
+    .slides-track img[hidden] { display: none; }
+    .slide-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(0,0,0,.5); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+    .slide-btn.prev { left: 8px; } .slide-btn.next { right: 8px; }
+    .slide-count { position: absolute; bottom: 8px; right: 10px; background: rgba(0,0,0,.55); color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 10px; }

@@ -74,6 +74,24 @@
             <p class="gallery-meta">AIMS Cameroon, Limbe · Jun 2026</p>
           </figcaption>
         </figure>
+        <figure class="slides" data-index="0">
+          <div class="slides-track">
+            <img src="gallery/orphanage-2026-1.jpg" alt="Mastercard Foundation Scholars from AIMS Cameroon on a visit to an orphanage home outside Limbe, photo 1 of 6">
+            <img src="gallery/orphanage-2026-2.jpg" alt="Mastercard Foundation Scholars from AIMS Cameroon on a visit to an orphanage home outside Limbe, photo 2 of 6" hidden>
+            <img src="gallery/orphanage-2026-3.jpg" alt="Mastercard Foundation Scholars from AIMS Cameroon on a visit to an orphanage home outside Limbe, photo 3 of 6" hidden>
+            <img src="gallery/orphanage-2026-4.jpg" alt="Mastercard Foundation Scholars from AIMS Cameroon on a visit to an orphanage home outside Limbe, photo 4 of 6" hidden>
+            <img src="gallery/orphanage-2026-5.jpg" alt="Mastercard Foundation Scholars from AIMS Cameroon on a visit to an orphanage home outside Limbe, photo 5 of 6" hidden>
+            <img src="gallery/orphanage-2026-6.jpg" alt="Mastercard Foundation Scholars from AIMS Cameroon on a visit to an orphanage home outside Limbe, photo 6 of 6" hidden>
+            <button class="slide-btn prev" type="button" aria-label="Previous photo">&#8249;</button>
+            <button class="slide-btn next" type="button" aria-label="Next photo">&#8250;</button>
+            <span class="slide-count">1 / 6</span>
+          </div>
+          <figcaption>
+            <h3>Visit to an orphanage home</h3>
+            <p>With fellow Mastercard Foundation Scholars at AIMS Cameroon, on a visit to an orphanage home outside Limbe.</p>
+            <p class="gallery-meta">Outside Limbe, Cameroon · Feb 2026</p>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -103,6 +121,14 @@
       modal.addEventListener('click', function (e) { if (e.target === modal) closeWhy(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeWhy(); });
     })();
+  </script>
+  <script>
+    document.querySelectorAll('.slides').forEach(function (f) {
+      var imgs = f.querySelectorAll('.slides-track img'), count = f.querySelector('.slide-count'), i = 0;
+      function show(n) { imgs[i].hidden = true; i = (n + imgs.length) % imgs.length; imgs[i].hidden = false; count.textContent = (i + 1) + ' / ' + imgs.length; }
+      f.querySelector('.prev').addEventListener('click', function () { show(i - 1); });
+      f.querySelector('.next').addEventListener('click', function () { show(i + 1); });
+    });
   </script>
 </body>
 </html>
